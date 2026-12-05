@@ -14,6 +14,6 @@ def product_list(request):
 
 @api_view(['GET'])
 def product_detail(request, pk):
-    product = Product.objects.get(pk=pk)
+    product = get_object_or_404(Product, pk=pk)
     serializer = ProductSerializer(product)
     return Response(serializer.data)
