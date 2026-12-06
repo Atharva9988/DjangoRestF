@@ -47,4 +47,5 @@ class OrderSerializer(serializers.ModelSerializer):
             'user',
             'status',
             'items',
+            'total_price',
         )
