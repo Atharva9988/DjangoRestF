@@ -31,11 +31,14 @@ class ProductSerializer(serializers.ModelSerializer):
 
 
 class OrderItemSerializer(serializers.ModelSerializer):
-    product = ProductSerializer(read_only=True)
+    product_name = serializers.CharField(source='product.name')
+    product_price = serializers.DecimalField(source='product.price')
+
     class Meta:
         model = OrderItem
         fields = (
-            'product',
+            'product_name',
+            'product_price',
             'quantity',
         )
 
