@@ -1,5 +1,7 @@
+
 from rest_framework import serializers
 from .models import Product, Order, OrderItem
+
 
 class ProductSerializer(serializers.ModelSerializer):
     class Meta:
@@ -14,13 +16,18 @@ class ProductSerializer(serializers.ModelSerializer):
 
     def validate_price(self, value):
         if value <= 0:
-            raise serializers.ValidationError("Price must be greater than 0.")
+            raise serializers.ValidationError(
+                "Price must be greater than 0."
+            )
         return value
 
-    def validate_quantity(self, value):
+    def validate_stock(self, value):
         if value <= 0:
-            raise serializers.ValidationError("Quantity must be greater than 0.")
+            raise serializers.ValidationError(
+                "Stock must be greater than 0."
+            )
         return value
+
 
 class OrderItemSerializer(serializers.ModelSerializer):
     class Meta:
@@ -37,7 +44,9 @@ class OrderSerializer(serializers.ModelSerializer):
 
     def get_total_price(self, obj):
         order_items = obj.items.all()
-        return sum(order_item.item_subtotal for order_item in order_items)
+        return sum(
+            order_item.item_total for order_item in order_items
+        )
 
     class Meta:
         model = Order
