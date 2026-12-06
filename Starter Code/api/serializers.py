@@ -10,6 +10,7 @@ class ProductSerializer(serializers.ModelSerializer):
             'name',
             'description',
             'price',
+            'stock',
             'image',
             'id',
         )
@@ -40,7 +41,7 @@ class OrderItemSerializer(serializers.ModelSerializer):
 
 class OrderSerializer(serializers.ModelSerializer):
     items = OrderItemSerializer(many=True, read_only=True)
-    total_price = serializers.SerializerMethodField(method_name='total')
+    total_price = serializers.SerializerMethodField()
 
     def get_total_price(self, obj):
         order_items = obj.items.all()
