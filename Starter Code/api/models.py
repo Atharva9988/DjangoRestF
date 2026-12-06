@@ -58,7 +58,7 @@ class OrderItem(models.Model):
     quantity = models.PositiveIntegerField()
 
     @property
-    def item_total(self):
+    def item_subtotal(self):
         return self.product.price * self.quantity
 
     def __str__(self):
