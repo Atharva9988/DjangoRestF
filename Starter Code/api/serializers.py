@@ -17,6 +17,10 @@ class ProductSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError("Price must be greater than 0.")
         return value
 
+    def validate_quantity(self, value):
+        if value <= 0:
+            raise serializers.ValidationError("Quantity must be greater than 0.")
+        return value
 
 class OrderItemSerializer(serializers.ModelSerializer):
     class Meta:
@@ -24,16 +28,11 @@ class OrderItemSerializer(serializers.ModelSerializer):
         fields = (
             'product',
             'quantity',
-            'price',
         )
-
-    def validate_quantity(self, value):
-        if value <= 0:
-            raise serializers.ValidationError("Quantity must be greater than 0.")
-        return value
 
 
 class OrderSerializer(serializers.ModelSerializer):
+    items = OrderItemSerializer(many=True, read_only=True)
     class Meta:
         model = Order
         fields = (
@@ -41,4 +40,5 @@ class OrderSerializer(serializers.ModelSerializer):
             'created_at',
             'user',
             'status',
+            'items',
         )
