@@ -31,27 +31,36 @@ class ProductSerializer(serializers.ModelSerializer):
 
 
 class OrderItemSerializer(serializers.ModelSerializer):
-    product_name = serializers.CharField(source='product.name')
-    product_price = serializers.DecimalField(source='product.price', max_digits=10, decimal_places=2)
+    product_price = serializers.DecimalField(
+        source='product.price',
+        max_digits=10,
+        decimal_places=2,
+        read_only=True
+    )
+
+    item_total = serializers.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        read_only=True
+    )
 
     class Meta:
         model = OrderItem
         fields = (
-            'product_name',
-            'product_price',
+            'product',
             'quantity',
-            'item_subtotal',
+            'product_price',
+            'item_total',
         )
-
 
 class OrderSerializer(serializers.ModelSerializer):
     items = OrderItemSerializer(many=True, read_only=True)
     total_price = serializers.SerializerMethodField()
 
     def get_total_price(self, obj):
-        order_items = obj.items.all()
         return sum(
-            order_item.item_total for order_item in order_items
+            order_item.item_total
+            for order_item in obj.items.all()
         )
 
     class Meta:
