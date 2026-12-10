@@ -74,9 +74,10 @@ class OrderSerializer(serializers.ModelSerializer):
             'total_price',
         )
 
+
 class ProductInfoSerializer(serializers.Serializer):
     # get all products, count of products, max price
     total_products = serializers.IntegerField()
-    Products = ProductSerializer(many=True)
+    products = ProductSerializer(many=True)
     count = serializers.IntegerField()
     max_price = serializers.FloatField()

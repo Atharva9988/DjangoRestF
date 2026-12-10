@@ -31,7 +31,9 @@ def order_list(request):
 @api_view(['GET'])
 def product_info(request):
     products = Product.objects.all()
+
     serializer = ProductInfoSerializer({
+        'total_products': len(products),
         'products': products,
         'count': len(products),
         'max_price': products.aggregate(max_price=Max('price'))['max_price']
