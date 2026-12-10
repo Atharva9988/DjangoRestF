@@ -1,8 +1,7 @@
 from django.contrib import admin
-from django.urls import include, path
+from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('api.urls')),
-    [path('silk/', include('silk.urls', namespace='silk'))]
+    path('silk/', include('silk.urls', namespace='silk')),
 ]
