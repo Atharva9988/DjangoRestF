@@ -2,10 +2,9 @@ from django.db.models import Max
 from django.shortcuts import get_object_or_404
 from rest_framework.response import Response
 from rest_framework.decorators import api_view
-
 from api.serializers import OrderSerializer, ProductSerializer, ProductInfoSerializer
 from api.models import Product, Order
-
+from rest_framework import generics
 
 @api_view(['GET'])
 def product_list(request):
@@ -23,7 +22,7 @@ def product_detail(request, pk):
 
 @api_view(['GET'])
 def order_list(request):
-    orders = Order.objects.all()
+    orders = Order.objects.prefetch_related('items__product')
     serializer = OrderSerializer(orders, many=True)
     return Response(serializer.data)
 
