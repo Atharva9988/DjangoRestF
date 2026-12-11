@@ -7,7 +7,7 @@ from api.models import Product, Order
 from rest_framework import generics
 
 class ProductListAPIView(generics.ListAPIView):
-    queryset = Product.objects.filter(stock__gt=0)
+    queryset = Product.objects.exclude(stock__gt=0)
     serializer_class = ProductSerializer
 
 class ProductDetailAPIView(generics.RetrieveAPIView):
